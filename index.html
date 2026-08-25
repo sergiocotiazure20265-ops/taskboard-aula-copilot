@@ -16,7 +16,7 @@
 
     <main class="container">
         <section class="card">
-            <h2>Nova tarefa</h2>
+            <h2 id="formHeading">Nova tarefa</h2>
 
             <form id="taskForm">
                 <div class="form-group">
@@ -29,7 +29,10 @@
                     <textarea id="description" rows="4" placeholder="Descreva a tarefa"></textarea>
                 </div>
 
-                <button type="submit" class="btn btn-primary">Adicionar tarefa</button>
+                <div class="form-actions">
+                    <button type="submit" id="submitButton" class="btn btn-primary">Adicionar tarefa</button>
+                    <button type="button" id="cancelButton" class="btn btn-secondary" hidden>Cancelar edição</button>
+                </div>
             </form>
         </section>
 
