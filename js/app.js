@@ -4,8 +4,12 @@ const descriptionInput = document.getElementById('description');
 const taskList = document.getElementById('taskList');
 const emptyState = document.getElementById('emptyState');
 const taskCount = document.getElementById('taskCount');
+const formHeading = document.getElementById('formHeading');
+const submitButton = document.getElementById('submitButton');
+const cancelButton = document.getElementById('cancelButton');
 
 let tasks = loadTasks();
+let editingTaskId = null;
 
 function loadTasks() {
     const storedTasks = localStorage.getItem('taskboard.tasks');
@@ -41,6 +45,25 @@ function removeTask(id) {
     renderTasks();
 }
 
+function startEditingTask(task) {
+    editingTaskId = task.id;
+    titleInput.value = task.title;
+    descriptionInput.value = task.description || '';
+    formHeading.textContent = 'Editar tarefa';
+    submitButton.textContent = 'Salvar alterações';
+    cancelButton.hidden = false;
+    titleInput.focus();
+}
+
+function cancelEditing() {
+    editingTaskId = null;
+    taskForm.reset();
+    formHeading.textContent = 'Nova tarefa';
+    submitButton.textContent = 'Adicionar tarefa';
+    cancelButton.hidden = true;
+    titleInput.focus();
+}
+
 function renderTasks() {
     taskList.innerHTML = '';
     taskCount.textContent = `${tasks.length} tarefa(s)`;
@@ -58,6 +81,15 @@ function renderTasks() {
         const description = document.createElement('p');
         description.textContent = task.description || 'Sem descrição.';
 
+        const actions = document.createElement('div');
+        actions.className = 'task-actions';
+
+        const editButton = document.createElement('button');
+        editButton.className = 'btn btn-secondary';
+        editButton.type = 'button';
+        editButton.textContent = 'Editar';
+        editButton.addEventListener('click', () => startEditingTask(task));
+
         const removeButton = document.createElement('button');
         removeButton.className = 'btn btn-danger';
         removeButton.type = 'button';
@@ -68,7 +100,9 @@ function renderTasks() {
         content.appendChild(description);
 
         item.appendChild(content);
-        item.appendChild(removeButton);
+        actions.appendChild(editButton);
+        actions.appendChild(removeButton);
+        item.appendChild(actions);
         taskList.appendChild(item);
     });
 }
@@ -84,12 +118,22 @@ taskForm.addEventListener('submit', event => {
         return;
     }
 
-    tasks.push(createTask(title, description));
+    if (editingTaskId) {
+        const task = tasks.find(item => item.id === editingTaskId);
+
+        if (task) {
+            task.title = title;
+            task.description = description;
+        }
+    } else {
+        tasks.push(createTask(title, description));
+    }
+
     saveTasks();
     renderTasks();
-
-    taskForm.reset();
-    titleInput.focus();
+    cancelEditing();
 });
+
+cancelButton.addEventListener('click', cancelEditing);
 
 renderTasks();

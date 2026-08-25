@@ -89,6 +89,21 @@ textarea:focus {
     color: #b91c1c;
 }
 
+.btn-secondary {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.form-actions,
+.task-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.form-actions .btn-primary {
+    flex: 1;
+}
+
 .section-header {
     display: flex;
     align-items: center;
@@ -132,6 +147,10 @@ textarea:focus {
     line-height: 1.5;
 }
 
+.task-actions {
+    flex-shrink: 0;
+}
+
 .empty-state {
     padding: 28px;
     text-align: center;
@@ -151,5 +170,17 @@ footer {
 @media (max-width: 800px) {
     .container {
         grid-template-columns: 1fr;
+    }
+
+    .task-item {
+        flex-direction: column;
+    }
+
+    .task-actions {
+        width: 100%;
+    }
+
+    .task-actions .btn {
+        flex: 1;
     }
 }
