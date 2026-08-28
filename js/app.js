@@ -35,6 +35,13 @@ function createTask(title, description) {
     };
 }
 
+function formatTaskDate(date) {
+    return new Intl.DateTimeFormat('pt-BR', {
+        dateStyle: 'short',
+        timeStyle: 'short'
+    }).format(new Date(date));
+}
+
 function removeTask(id) {
     tasks = tasks.filter(task => task.id !== id);
     saveTasks();
@@ -58,6 +65,9 @@ function renderTasks() {
         const description = document.createElement('p');
         description.textContent = task.description || 'Sem descrição.';
 
+        const createdAt = document.createElement('small');
+        createdAt.textContent = `Incluída em ${formatTaskDate(task.createdAt)}`;
+
         const removeButton = document.createElement('button');
         removeButton.className = 'btn btn-danger';
         removeButton.type = 'button';
@@ -66,6 +76,7 @@ function renderTasks() {
 
         content.appendChild(title);
         content.appendChild(description);
+        content.appendChild(createdAt);
 
         item.appendChild(content);
         item.appendChild(removeButton);
